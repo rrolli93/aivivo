@@ -1,0 +1,22 @@
+[
+  {
+    "episode_id": "ep001",
+    "title": "AlphaFold 3 Changed Everything. Here's What Actually Happened.",
+    "description": "One year after AlphaFold 3 dropped, we look at what it actually delivered \u2014 the drug programs it accelerated, the ones it couldn't help, and why the hype was both right and wrong.",
+    "duration": "4:30",
+    "published": "2026-04-04",
+    "status": "script_ready",
+    "audio_status": "pending_tts",
+    "audio_url": "https://aivivo.vercel.app/episodes/ep001.mp3",
+    "reddit_sources": [
+      "r/MachineLearning",
+      "r/longevity"
+    ],
+    "topics": [
+      "AlphaFold 3",
+      "protein design",
+      "drug discovery",
+      "AI biotech"
+    ]
+  }
+]

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+  xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
+  xmlns:content="http://purl.org/rss/1.0/modules/content/"
+  xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>AI in Vivo</title>
+    <link>https://aivivo.vercel.app</link>
+    <language>en</language>
+    <description>Weekly intelligence on AI, biology, and the future of medicine. Hosted by a biotech scientist working at the intersection of DeSci and AI drug discovery.</description>
+    <pubDate>Fri, 03 Apr 2026 22:06:15 +0000</pubDate>
+    <lastBuildDate>Fri, 03 Apr 2026 22:06:15 +0000</lastBuildDate>
+    <atom:link href="https://aivivo.vercel.app/feed.xml" rel="self" type="application/rss+xml"/>
+    <itunes:author>Rafael Rolli</itunes:author>
+    <itunes:email>rafael.rolli.galaxy@gmail.com</itunes:email>
+    <itunes:summary>Weekly intelligence on AI, biology, and the future of medicine.</itunes:summary>
+    <itunes:explicit>no</itunes:explicit>
+    <itunes:type>episodic</itunes:type>
+    <itunes:category text="Science">
+      <itunes:category text="Medicine"/>
+    </itunes:category>
+    <itunes:image href="https://aivivo.vercel.app/cover.jpg"/>
+    <image>
+      <url>https://aivivo.vercel.app/cover.jpg</url>
+      <title>AI in Vivo</title>
+      <link>https://aivivo.vercel.app</link>
+    </image>
+    <item>
+      <title>AlphaFold 3 Changed Everything. Here's What Actually Happened.</title>
+      <description><![CDATA[One year after AlphaFold 3 dropped, we look at what it actually delivered — the drug programs it accelerated, the ones it couldn't help, and why the hype was both right and wrong.<br/><br/>Topics: AlphaFold 3, protein design, drug discovery, AI biotech]]></description>
+      <itunes:summary>One year after AlphaFold 3 dropped, we look at what it actually delivered — the drug programs it accelerated, the ones it couldn't help, and why the hype was both right and wrong.</itunes:summary>
+      <pubDate>Sat, 04 Apr 2026 00:00:00 +0000</pubDate>
+      <enclosure url="https://aivivo.vercel.app/episodes/ep001.mp3" type="audio/mpeg" length="0"/>
+      <itunes:duration>270</itunes:duration>
+      <guid isPermaLink="false">https://aivivo.vercel.app/episodes/ep001</guid>
+      <itunes:episode>1</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+    </item>
+  </channel>
+</rss>

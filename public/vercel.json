@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/feed",
+      "destination": "/feed.xml"
+    },
+    {
+      "source": "/episodes/(.*)",
+      "destination": "/episodes/$1"
+    }
+  ]
+}
