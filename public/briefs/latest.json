@@ -1,0 +1,38 @@
+{
+  "date": "2026-04-12",
+  "title": "Brief — April 12, 2026",
+  "headline": "GLP-1 receptors in the brain, ESM3 open weights, and why your bioage matters more than your chronoage",
+  "preview": "Three signals worth your attention this Sunday.",
+  "numbers": [
+    { "value": "76%", "label": "AF3 accuracy on protein-ligand binding (PoseBusters benchmark)" },
+    { "value": "$50K", "label": "Cost to computationally validate a drug hit vs $5M for wet-lab HTS" },
+    { "value": "18mo", "label": "Target-to-IND timeline with AI-native biotech pipelines" }
+  ],
+  "stories": [
+    {
+      "source": "Nature Medicine · Apr 2026",
+      "headline": "GLP-1 receptor agonists remodel brain circuits involved in compulsive eating",
+      "insight": "New fMRI data from 140 patients on semaglutide shows measurable changes in prefrontal-striatal connectivity after 12 weeks. This isn't just caloric restriction — it's genuine rewiring. Implication: the addiction/metabolic interface is the next major therapeutic frontier.",
+      "signal": "Drug mechanism expansion",
+      "url": "https://nature.com"
+    },
+    {
+      "source": "EvolutionaryScale · Apr 2026",
+      "headline": "ESM3 weights released under open license — the largest protein language model now fully accessible",
+      "insight": "650M parameter model trained on 2.78B protein sequences is now fully open. For academic labs this closes the gap with Isomorphic by ~18 months. For the DeSci community this means protein design is no longer paywalled behind Nvidia + AWS spend.",
+      "signal": "Open science unlock",
+      "url": "https://evolutionaryscale.ai"
+    },
+    {
+      "source": "Aging Cell · Apr 2026",
+      "headline": "PhenoAge beats chronological age by 3.2x at predicting 10-year all-cause mortality",
+      "insight": "Meta-analysis of 34,000 participants confirms phenotypic age (Levine's formula from routine bloodwork) as the best single predictor of mortality risk — stronger than any individual biomarker. This is the scientific backing for the biological age tracking movement.",
+      "signal": "Validation of phenotypic aging",
+      "url": "https://onlinelibrary.wiley.com"
+    }
+  ],
+  "thought": {
+    "text": "The interesting thing about AlphaFold isn't that it solved protein structure prediction. It's that it made the impossible routine — and nobody's fully mapped what becomes possible when the next 100 hard problems get the same treatment.",
+    "attribution": "AI in Vivo, April 2026"
+  }
+}

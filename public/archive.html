@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Archive — AI in Vivo</title>
+  <meta name="description" content="All past AI in Vivo daily briefs and episodes — indexed by date.">
+  <link rel="alternate" type="application/rss+xml" title="AI in Vivo RSS Feed" href="/feed.xml">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0a0a0f;
+      --bg2: #111118;
+      --bg3: #1a1a24;
+      --border: #2a2a38;
+      --purple: #7c3aed;
+      --purple-light: #a78bfa;
+      --purple-glow: rgba(124, 58, 237, 0.15);
+      --green: #10b981;
+      --text: #e2e8f0;
+      --text-dim: #94a3b8;
+      --text-dimmer: #64748b;
+      --mono: 'JetBrains Mono', monospace;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .container { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+    /* NAV */
+    nav {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    nav .inner {
+      max-width: 760px; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { font-size: 14px; font-weight: 700; color: var(--text); text-decoration: none; letter-spacing: -0.01em; }
+    .nav-logo span { color: var(--purple-light); }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a { font-size: 13px; color: var(--text-dim); text-decoration: none; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a.active { color: var(--purple-light); }
+
+    /* HEADER */
+    .archive-header { padding: 48px 0 32px; }
+    .archive-header h1 { font-size: 32px; font-weight: 800; letter-spacing: -0.02em; color: #fff; margin-bottom: 8px; }
+    .archive-subtitle { font-size: 15px; color: var(--text-dim); }
+
+    /* TABS */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 32px;
+    }
+    .tab {
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-dim);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: all 0.15s;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+    }
+    .tab:hover { color: var(--text); }
+    .tab.active { color: var(--purple-light); border-bottom-color: var(--purple-light); }
+
+    /* SEARCH */
+    .search-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .search-input {
+      flex: 1;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 14px;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .search-input::placeholder { color: var(--text-dimmer); }
+    .search-input:focus { border-color: var(--purple); }
+
+    /* BRIEF ENTRY */
+    .brief-entry {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.15s;
+    }
+    .brief-entry:hover .entry-title { color: var(--purple-light); }
+    .entry-date-col {
+      flex-shrink: 0;
+      width: 90px;
+    }
+    .entry-date {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-dimmer);
+      line-height: 1.4;
+    }
+    .entry-day {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-dim);
+      letter-spacing: -0.02em;
+    }
+    .entry-content { flex: 1; min-width: 0; }
+    .entry-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+    .badge-brief {
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+    .badge-episode {
+      background: var(--purple-glow);
+      color: var(--purple-light);
+      border: 1px solid rgba(124, 58, 237, 0.2);
+    }
+    .entry-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+      transition: color 0.15s;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .entry-preview {
+      font-size: 13px;
+      color: var(--text-dimmer);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .entry-arrow {
+      flex-shrink: 0;
+      color: var(--text-dimmer);
+      font-size: 16px;
+      margin-top: 4px;
+      transition: color 0.15s;
+    }
+    .brief-entry:hover .entry-arrow { color: var(--purple-light); }
+
+    /* EMPTY STATE */
+    .empty-state {
+      text-align: center;
+      padding: 64px 0;
+    }
+    .empty-state p {
+      color: var(--text-dimmer);
+      font-size: 14px;
+    }
+    .empty-state .big { font-size: 40px; margin-bottom: 16px; }
+
+    /* FOOTER */
+    footer {
+      padding: 32px 0;
+      text-align: center;
+      color: var(--text-dimmer);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+      margin-top: 48px;
+    }
+    footer a { color: var(--purple-light); text-decoration: none; }
+
+    .glow {
+      position: fixed; width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124,58,237,0.05) 0%, transparent 70%);
+      top: -150px; right: -150px; pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="glow"></div>
+
+  <nav>
+    <div class="inner">
+      <a href="/" class="nav-logo">AI <span>in Vivo</span></a>
+      <div class="nav-links">
+        <a href="/">Episodes</a>
+        <a href="/brief">Daily Brief</a>
+        <a href="/archive" class="active">Archive</a>
+        <a href="/feed.xml">RSS</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="archive-header">
+      <h1>Archive</h1>
+      <p class="archive-subtitle">All daily briefs and episodes — <span id="total-count">loading...</span></p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('all', this)">All</button>
+      <button class="tab" onclick="switchTab('briefs', this)">Daily Briefs</button>
+      <button class="tab" onclick="switchTab('episodes', this)">Episodes</button>
+    </div>
+
+    <div class="search-row">
+      <input type="text" class="search-input" placeholder="Search briefs and episodes..." id="search-input" oninput="filterEntries()">
+    </div>
+
+    <div id="archive-list">
+      <div class="empty-state">
+        <div class="big">📡</div>
+        <p>Loading archive...</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>Built by <a href="https://twitter.com/RafaDeSci">@RafaDeSci</a> · <a href="/feed.xml">RSS Feed</a> · No fluff. Just science.</p>
+    </div>
+  </footer>
+
+  <script>
+    let allEntries = [];
+    let currentTab = 'all';
+
+    // Load archive index (briefs) + episodes from episodes/metadata.json
+    Promise.all([
+      fetch('/briefs/index.json').then(r => r.ok ? r.json() : []).catch(() => []),
+      fetch('/episodes/metadata.json').then(r => r.ok ? r.json() : []).catch(() => []),
+    ]).then(([briefs, episodes]) => {
+      // Normalize briefs
+      const briefEntries = (Array.isArray(briefs) ? briefs : []).map(b => ({
+        type: 'brief',
+        date: b.date,
+        title: b.title || 'Daily Brief — ' + b.date,
+        preview: b.preview || b.headline || '',
+        url: '/brief?date=' + b.date,
+        isoDate: b.date,
+      }));
+
+      // Normalize episodes
+      const episodeEntries = (Array.isArray(episodes) ? episodes : []).map(ep => ({
+        type: 'episode',
+        date: ep.published || ep.date,
+        title: ep.title,
+        preview: ep.description || '',
+        url: '/episodes/' + ep.episode_id,
+        isoDate: ep.published || ep.date,
+      }));
+
+      allEntries = [...briefEntries, ...episodeEntries]
+        .sort((a, b) => b.isoDate.localeCompare(a.isoDate));
+
+      document.getElementById('total-count').textContent =
+        allEntries.length + ' entries';
+
+      renderList();
+    });
+
+    function switchTab(tab, el) {
+      currentTab = tab;
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      renderList();
+    }
+
+    function filterEntries() {
+      renderList();
+    }
+
+    function renderList() {
+      const query = document.getElementById('search-input').value.toLowerCase();
+      let entries = allEntries;
+
+      if (currentTab === 'briefs') entries = entries.filter(e => e.type === 'brief');
+      if (currentTab === 'episodes') entries = entries.filter(e => e.type === 'episode');
+
+      if (query) {
+        entries = entries.filter(e =>
+          e.title.toLowerCase().includes(query) ||
+          e.preview.toLowerCase().includes(query)
+        );
+      }
+
+      const list = document.getElementById('archive-list');
+
+      if (entries.length === 0) {
+        list.innerHTML = `<div class="empty-state">
+          <div class="big">🔍</div>
+          <p>${query ? 'No results for "' + query + '"' : 'No entries yet. Check back soon.'}</p>
+        </div>`;
+        return;
+      }
+
+      list.innerHTML = entries.map(entry => {
+        const d = new Date(entry.isoDate);
+        const day = d.getDate();
+        const monthStr = d.toLocaleDateString('en-US', { month: 'short' });
+        const yearStr = d.getFullYear();
+        const badgeClass = entry.type === 'brief' ? 'badge-brief' : 'badge-episode';
+        const badgeLabel = entry.type === 'brief' ? 'Daily Brief' : 'Episode';
+        const preview = entry.preview.length > 90 ? entry.preview.slice(0, 90) + '…' : entry.preview;
+
+        return `<a href="${entry.url}" class="brief-entry">
+          <div class="entry-date-col">
+            <div class="entry-day">${day}</div>
+            <div class="entry-date">${monthStr} ${yearStr}</div>
+          </div>
+          <div class="entry-content">
+            <span class="entry-badge ${badgeClass}">${badgeLabel}</span>
+            <div class="entry-title">${entry.title}</div>
+            ${preview ? `<div class="entry-preview">${preview}</div>` : ''}
+          </div>
+          <div class="entry-arrow">→</div>
+        </a>`;
+      }).join('');
+    }
+  </script>
+</body>
+</html>

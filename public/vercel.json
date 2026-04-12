@@ -1,12 +1,9 @@
 {
   "rewrites": [
-    {
-      "source": "/feed",
-      "destination": "/feed.xml"
-    },
-    {
-      "source": "/episodes/(.*)",
-      "destination": "/episodes/$1"
-    }
+    { "source": "/feed", "destination": "/feed.xml" },
+    { "source": "/brief", "destination": "/brief.html" },
+    { "source": "/archive", "destination": "/archive.html" },
+    { "source": "/episodes/(.*)", "destination": "/episodes/$1" },
+    { "source": "/briefs/(.*)", "destination": "/briefs/$1" }
   ]
 }
